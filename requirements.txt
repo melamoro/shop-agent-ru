@@ -1,0 +1,9 @@
+langchain-core>=0.3
+langchain-gigachat>=0.3
+rank_bm25
+snowballstemmer
+numpy
+pyyaml
+python-dotenv
+streamlit
+pytest

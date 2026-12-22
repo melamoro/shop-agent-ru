@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+data/
+indexes/
+.pytest_cache/
+traces/chat_*
+.venv/
