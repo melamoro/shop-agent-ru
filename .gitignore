@@ -6,3 +6,4 @@ indexes/
 .pytest_cache/
 traces/chat_*
 .venv/
+.DS_Store
