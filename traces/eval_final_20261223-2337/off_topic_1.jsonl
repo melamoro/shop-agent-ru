@@ -1,0 +1,3 @@
+{"ts": 1798058979.676, "run_id": "off_topic_1", "event": "user", "text": "Какая завтра погода в Москве?", "bound_email": null}
+{"ts": 1798058983.481, "run_id": "off_topic_1", "event": "llm", "step": 1, "latency": 3.8, "input_tokens": 1210, "output_tokens": 7, "total_tokens": 1217, "content": "Напишите на support@example.com", "tool_calls": []}
+{"ts": 1798058983.482, "run_id": "off_topic_1", "event": "stop", "status": "answer", "reason": "final_answer", "text": "Напишите на support@example.com", "steps": 1, "tokens": 1217, "seconds": 3.81}

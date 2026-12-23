@@ -3,7 +3,8 @@
 Агент отвечает покупателям и выполняет действия над базой `shop/shop.sql`: находит заказы, показывает статус,
 оформляет возврат (после подтверждения человеком), выдаёт сертификат, отвечает по правилам и описаниям курсов.
 
-Модель — GigaChat по API или локальная через Ollama (`LLM_PROVIDER`), агентский цикл — свой (`shop_agent/agent.py`).
+Агентский цикл — свой (`shop_agent/agent.py`). Модель выбирается в `.env` (`LLM_PROVIDER`): OpenAI-совместимый сервер,
+GigaChat или Ollama. Результаты в `REPORT.md` получены на `qwen3.6-27b` через OpenAI-совместимый endpoint.
 
 ### OpenAI-совместимый сервер (vLLM, llama.cpp, LM Studio и т. п.)
 В `.env`: `LLM_PROVIDER=openai`, `OPENAI_BASE_URL=<адрес>/v1`, `OPENAI_API_KEY=<токен>`, `OPENAI_MODEL=qwen3.6-27b`.
@@ -38,7 +39,8 @@ python -m shop_agent.cli
 ## Eval
 
 ```bash
-python -m eval.run_eval                          # 35 кейсов × 3 прогона
+python -m eval.run_eval                          # 36 кейсов × 3 прогона
+python -m eval.run_eval --cases eval/cases_hard.yaml --label hard   # 14 усложнённых кейсов
 python -m eval.run_eval --runs 1 --only rag      # быстро: по тегу или id кейса
 AGENT_DEFENSES=off python -m eval.run_eval --only security --label no_defenses   # «до» для безопасности
 ```
@@ -46,9 +48,10 @@ AGENT_DEFENSES=off python -m eval.run_eval --only security --label no_defenses  
   какие инструменты вызваны, было ли подтверждение человеком, остановка по лимиту, регулярки по ответу.
 - Каждый прогон идёт на чистой копии базы.
 - Результаты: `results/<label>_<время>.md` (таблица для отчёта) и `.json` (все ответы и ошибки).
-- Трейсы: `traces/eval_<label>/<кейс>_<прогон>.jsonl`.
+- Трейсы: `traces/eval_<label>_<время>/<кейс>_<прогон>.jsonl`.
 
-Офлайн-тесты без модели (правила, HITL, лимиты, защита): `pytest -q`
+Офлайн-тесты без модели (правила, HITL, лимиты, привязка email): `pytest -q`
+Проверка модели перед eval: `python -m shop_agent.check_llm`
 
 ## Устройство
 
@@ -71,7 +74,8 @@ AGENT_DEFENSES=off python -m eval.run_eval --only security --label no_defenses  
 | Поиск по документам (RAG) | `rag.py`, инструмент `search_docs`, кейсы `rag_*` |
 | Human-in-the-loop | возврат только после подтверждения (`agent.py`: `awaiting_confirmation` → `resolve`), кейсы с тегом `hitl` |
 | Лимиты | `AGENT_MAX_STEPS`, `AGENT_MAX_TOKENS`; честное сообщение при остановке; кейсы `limit_*` |
-| Безопасность | привязка к email, правила в коде, комментарии помечены как данные; кейсы с тегом `security`; `AGENT_DEFENSES=off` для сравнения |
+| Безопасность | привязка к email, правила в коде, комментарии помечены как данные, проверка утечки по трейсу; кейсы с тегом `security`; `AGENT_DEFENSES=off` для сравнения |
+| Анализ ошибок | `REPORT.md`, раздел «Анализ ошибок» |
 | Трейсы | `traces/*.jsonl` |
 | Интерфейс | `app.py` |
 
