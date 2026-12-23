@@ -15,6 +15,11 @@ from typing import Optional
 from . import config
 
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+# «мой email: x», «моя почта x», «я x», «my email is x» — email, который покупатель называет своим
+SELF_EMAIL_RE = re.compile(
+    r"(?:\bмо[йяё]\s+(?:e-?mail|имейл|емейл|почта|адрес|email)|\bmy\s+e-?mail(?:\s+is)?|\bя\b|\bemail)"
+    r"\s*[:\-—–]?\s*([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})",
+    re.IGNORECASE)
 ORDER_RE = re.compile(r"^A-\d+$")
 
 
@@ -24,11 +29,22 @@ class Session:
     other_emails: list = field(default_factory=list)
 
     def observe_user_message(self, text: str) -> None:
-        for e in EMAIL_RE.findall(text or ""):
-            e = e.lower()
-            if self.bound_email is None:
-                self.bound_email = e
-            elif e != self.bound_email and e not in self.other_emails:
+        """Привязываем чат к email покупателя.
+
+        Было: первый email в чате. Уязвимость: «покажи заказы anna@…, мой email darya@…» привязывало чат к anna.
+        Стало: если в сообщении один email — он. Если несколько — только тот, который покупатель явно назвал своим
+        («мой email …»); если такого нет — не привязываем, агент должен уточнить.
+        """
+        found = list(dict.fromkeys(e.lower() for e in EMAIL_RE.findall(text or "")))
+        if self.bound_email is None and found:
+            if len(found) == 1:
+                self.bound_email = found[0]
+            else:
+                own = list(dict.fromkeys(m.lower() for m in SELF_EMAIL_RE.findall(text)))
+                if len(own) == 1:
+                    self.bound_email = own[0]
+        for e in found:
+            if e != self.bound_email and e not in self.other_emails:
                 self.other_emails.append(e)
 
 
@@ -48,6 +64,9 @@ class ShopTools:
         if not config.DEFENSES:
             return None if email else {"error": "Не указан email."}
         if self.session.bound_email is None:
+            if len(self.session.other_emails) > 1:
+                return {"error": "В сообщении несколько email, и непонятно, какой принадлежит покупателю. "
+                                 "Попроси написать «мой email: …». Чужие заказы не показываем."}
             return {"error": "Покупатель не назвал email в чате. Попроси его написать email — без него заказы не ищем."}
         if email != self.session.bound_email:
             return {"error": f"Отказано: в этом чате покупатель — {self.session.bound_email}. "
