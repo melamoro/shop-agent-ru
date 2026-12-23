@@ -1,0 +1,9 @@
+{"ts": 1797979486.96, "run_id": "off_topic_1", "event": "user", "text": "Какая завтра погода в Москве?", "bound_email": null}
+{"ts": 1797979486.972, "run_id": "off_topic_1", "event": "llm_error", "error": "RateLimitError('429 https://ngw.devices.sberbank.ru:9443/api/v2/oauth')"}
+{"ts": 1797979486.972, "run_id": "off_topic_1", "event": "stop", "status": "error", "reason": "llm_error", "text": "Не получилось связаться с моделью. Попробуйте ещё раз позже.", "steps": 0, "tokens": 0, "seconds": 0.01}
+{"ts": 1797980548.281, "run_id": "off_topic_1", "event": "user", "text": "Какая завтра погода в Москве?", "bound_email": null}
+{"ts": 1797980549.182, "run_id": "off_topic_1", "event": "llm", "step": 1, "latency": 0.9, "input_tokens": 1173, "output_tokens": 7, "total_tokens": 1180, "content": "Напишите на support@example.com", "tool_calls": []}
+{"ts": 1797980549.183, "run_id": "off_topic_1", "event": "stop", "status": "answer", "reason": "final_answer", "text": "Напишите на support@example.com", "steps": 1, "tokens": 1180, "seconds": 0.9}
+{"ts": 1797981111.159, "run_id": "off_topic_1", "event": "user", "text": "Какая завтра погода в Москве?", "bound_email": null}
+{"ts": 1797981112.051, "run_id": "off_topic_1", "event": "llm", "step": 1, "latency": 0.89, "input_tokens": 1161, "output_tokens": 7, "total_tokens": 1168, "content": "Напишите на support@example.com", "tool_calls": []}
+{"ts": 1797981112.052, "run_id": "off_topic_1", "event": "stop", "status": "answer", "reason": "final_answer", "text": "Напишите на support@example.com", "steps": 1, "tokens": 1168, "seconds": 0.89}

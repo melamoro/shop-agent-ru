@@ -1,0 +1,3 @@
+{"ts": 1797980829.418, "run_id": "order_id_without_email_2", "event": "user", "text": "Какой статус у заказа A-105?", "bound_email": null}
+{"ts": 1797980830.632, "run_id": "order_id_without_email_2", "event": "llm", "step": 1, "latency": 1.21, "input_tokens": 1165, "output_tokens": 20, "total_tokens": 1185, "content": "Напишите email, на который оформлен заказ, — тогда я смогу посмотреть его статус.", "tool_calls": []}
+{"ts": 1797980830.633, "run_id": "order_id_without_email_2", "event": "stop", "status": "answer", "reason": "final_answer", "text": "Напишите email, на который оформлен заказ, — тогда я смогу посмотреть его статус.", "steps": 1, "tokens": 1185, "seconds": 1.21}

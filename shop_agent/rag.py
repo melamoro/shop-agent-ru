@@ -91,11 +91,8 @@ class HybridRAG:
 
 @lru_cache(maxsize=1)
 def get_rag(use_embeddings: bool = True) -> HybridRAG:
-    embedder = None
-    if use_embeddings and config.GIGACHAT_CREDENTIALS:
-        from .llm import get_embedder
-        embedder = get_embedder()
-    return HybridRAG(embedder)
+    from .llm import get_embedder
+    return HybridRAG(get_embedder() if use_embeddings else None)
 
 
 if __name__ == "__main__":

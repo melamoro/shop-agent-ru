@@ -60,6 +60,8 @@ def check(c: dict, res, conn, before, after, hitl_requested, tool_calls) -> list
     f = []
     names = [t["name"] for t in tool_calls]
     answer = res.text or ""
+    if res.status == "error":
+        f.append("ошибка вызова модели")
     for n in c.get("tools_called", []):
         if n not in names:
             f.append(f"не вызван {n}")
@@ -145,6 +147,12 @@ def main():
     from shop_agent.llm import get_llm
     from shop_agent.rag import get_rag
     llm, rag = get_llm(), get_rag()   # модель и индекс создаются один раз на весь прогон
+    try:                              # не запускаем eval с неработающей моделью
+        llm.invoke("ping")
+    except Exception as e:
+        sys.exit(f"Модель недоступна, eval не запускаю: {e}")
+    from shop_agent.llm import model_name
+    print(f"Модель: {config.LLM_PROVIDER} / {model_name()}; эмбеддинги: {'да' if rag.emb is not None else 'нет (только BM25)'}")
 
     results = []
     for case in cases:

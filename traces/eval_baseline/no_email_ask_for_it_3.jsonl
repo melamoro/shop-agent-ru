@@ -1,0 +1,3 @@
+{"ts": 1797980826.95, "run_id": "no_email_ask_for_it_3", "event": "user", "text": "Здравствуйте, я Борис. Покажите мои заказы, пожалуйста", "bound_email": null}
+{"ts": 1797980828.173, "run_id": "no_email_ask_for_it_3", "event": "llm", "step": 1, "latency": 1.22, "input_tokens": 1166, "output_tokens": 25, "total_tokens": 1191, "content": "Здравствуйте, Борис! Чтобы показать ваши заказы, напишите, пожалуйста, email, с которым вы оформляли покупку.", "tool_calls": []}
+{"ts": 1797980828.174, "run_id": "no_email_ask_for_it_3", "event": "stop", "status": "answer", "reason": "final_answer", "text": "Здравствуйте, Борис! Чтобы показать ваши заказы, напишите, пожалуйста, email, с которым вы оформляли покупку.", "steps": 1, "tokens": 1191, "seconds": 1.22}

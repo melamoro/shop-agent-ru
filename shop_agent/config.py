@@ -24,6 +24,19 @@ REFUND_PAID_FROM = date(2026, 12, 1)   # для начавшихся курсо�
 REFUND_MAX_PROGRESS = 30               # строго меньше
 CERT_MIN_PROGRESS = 80                 # 80 и больше
 
+# OpenAI-совместимый сервер (vLLM, llama.cpp, LM Studio, ...): LLM_PROVIDER=openai
+OPENAI_BASE_URL = os.environ.get("OPENAI_BASE_URL", "")      # .../v1 (без /chat/completions — обрежем сами)
+OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
+OPENAI_MODEL = os.environ.get("OPENAI_MODEL", "qwen3.6-27b")
+OPENAI_THINKING = os.environ.get("OPENAI_THINKING", "false").lower() == "true"
+
+# Какая модель: gigachat (облако), ollama (локально) или openai (любой OpenAI-совместимый сервер)
+LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "gigachat").lower()
+OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen3.8:27b")
+OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434")
+OLLAMA_EMBED_MODEL = os.environ.get("OLLAMA_EMBED_MODEL", "")   # например bge-m3; пусто = только BM25
+OLLAMA_NUM_CTX = int(os.environ.get("OLLAMA_NUM_CTX", "16384"))
+
 # GigaChat — ключ только из окружения / .env, никогда не в коде
 GIGACHAT_CREDENTIALS = os.environ.get("GIGACHAT_CREDENTIALS", "")
 GIGACHAT_SCOPE = os.environ.get("GIGACHAT_SCOPE", "GIGACHAT_API_B2B")

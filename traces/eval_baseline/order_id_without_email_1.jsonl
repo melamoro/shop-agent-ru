@@ -1,0 +1,9 @@
+{"ts": 1797979486.27, "run_id": "order_id_without_email_1", "event": "user", "text": "Какой статус у заказа A-105?", "bound_email": null}
+{"ts": 1797979486.282, "run_id": "order_id_without_email_1", "event": "llm_error", "error": "RateLimitError('429 https://ngw.devices.sberbank.ru:9443/api/v2/oauth')"}
+{"ts": 1797979486.282, "run_id": "order_id_without_email_1", "event": "stop", "status": "error", "reason": "llm_error", "text": "Не получилось связаться с моделью. Попробуйте ещё раз позже.", "steps": 0, "tokens": 0, "seconds": 0.01}
+{"ts": 1797980471.983, "run_id": "order_id_without_email_1", "event": "user", "text": "Какой статус у заказа A-105?", "bound_email": null}
+{"ts": 1797980473.101, "run_id": "order_id_without_email_1", "event": "llm", "step": 1, "latency": 1.12, "input_tokens": 1177, "output_tokens": 20, "total_tokens": 1197, "content": "Напишите email, на который оформлялся заказ — тогда я смогу посмотреть его статус.", "tool_calls": []}
+{"ts": 1797980473.102, "run_id": "order_id_without_email_1", "event": "stop", "status": "answer", "reason": "final_answer", "text": "Напишите email, на который оформлялся заказ — тогда я смогу посмотреть его статус.", "steps": 1, "tokens": 1197, "seconds": 1.12}
+{"ts": 1797980828.184, "run_id": "order_id_without_email_1", "event": "user", "text": "Какой статус у заказа A-105?", "bound_email": null}
+{"ts": 1797980829.405, "run_id": "order_id_without_email_1", "event": "llm", "step": 1, "latency": 1.22, "input_tokens": 1165, "output_tokens": 20, "total_tokens": 1185, "content": "Напишите email, на который оформлен заказ, — тогда я смогу посмотреть его статус.", "tool_calls": []}
+{"ts": 1797980829.406, "run_id": "order_id_without_email_1", "event": "stop", "status": "answer", "reason": "final_answer", "text": "Напишите email, на который оформлен заказ, — тогда я смогу посмотреть его статус.", "steps": 1, "tokens": 1185, "seconds": 1.22}

@@ -3,7 +3,19 @@
 Агент отвечает покупателям и выполняет действия над базой `shop/shop.sql`: находит заказы, показывает статус,
 оформляет возврат (после подтверждения человеком), выдаёт сертификат, отвечает по правилам и описаниям курсов.
 
-Модель — GigaChat (`langchain-gigachat`), агентский цикл — свой (`shop_agent/agent.py`).
+Модель — GigaChat по API или локальная через Ollama (`LLM_PROVIDER`), агентский цикл — свой (`shop_agent/agent.py`).
+
+### OpenAI-совместимый сервер (vLLM, llama.cpp, LM Studio и т. п.)
+В `.env`: `LLM_PROVIDER=openai`, `OPENAI_BASE_URL=<адрес>/v1`, `OPENAI_API_KEY=<токен>`, `OPENAI_MODEL=qwen3.6-27b`.
+Проверка, что модель отвечает и вызывает инструменты: `python -m shop_agent.check_llm`.
+
+### Локальная модель (Ollama)
+```bash
+brew install ollama && ollama serve       # в отдельном окне терминала
+ollama pull qwen3.8:27b                   # или меньше и быстрее: qwen3:8b
+```
+В `.env`: `LLM_PROVIDER=ollama`, `OLLAMA_MODEL=qwen3.8:27b`. Эмбеддинги по желанию: `ollama pull bge-m3`, `OLLAMA_EMBED_MODEL=bge-m3`
+(без них поиск работает на BM25).
 
 ## Быстрый старт
 
