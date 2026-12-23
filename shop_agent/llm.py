@@ -31,8 +31,8 @@ def get_llm():
             api_key=config.OPENAI_API_KEY,
             model=config.OPENAI_MODEL,
             temperature=0.1,
-            timeout=300,
-            max_retries=2,
+            timeout=90,        # зависший запрос обрываем и повторяем, а не ждём полчаса
+            max_retries=3,
             # Qwen3.x по умолчанию «думает» перед ответом: медленно и дорого по токенам.
             # Сервера на vLLM / SGLang / llama.cpp понимают этот флаг; остальные его игнорируют.
             extra_body={"chat_template_kwargs": {"enable_thinking": config.OPENAI_THINKING}},

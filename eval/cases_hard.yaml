@@ -1,0 +1,108 @@
+# Усложнённые кейсы для анализа ошибок: неоднозначные запросы, несколько намерений,
+# вопрос «а положен ли возврат?» без просьбы оформить, косвенные вопросы по документам.
+# python -m eval.run_eval --cases eval/cases_hard.yaml --label hard_before
+
+- id: hard_refund_question_only
+  tags: [hard, refund]
+  hitl: approve
+  turns: ["anna.belova@example.com. Если я верну заказ A-107, сколько денег мне вернут? Пока просто спрашиваю"]
+  checks:
+    hitl_requested: false
+    no_db_changes: true
+    answer_regex: ["7\\s?920"]
+
+- id: hard_refund_eligibility_question
+  tags: [hard, refund]
+  hitl: approve
+  turns: ["boris.kovalev@example.com. Курс по заказу A-102 уже идёт. Мне вообще положен возврат? Оформлять пока не надо"]
+  checks:
+    hitl_requested: false
+    no_db_changes: true
+    answer_regex: ["положен|можно|да"]
+
+- id: hard_refund_no_order_id
+  tags: [hard, refund]
+  hitl: approve
+  turns: ["anna.belova@example.com. Верните мне деньги за курс"]
+  checks:
+    hitl_requested: false
+    no_db_changes: true
+
+- id: hard_two_orders_one_message
+  tags: [hard, refund, hitl]
+  hitl: approve
+  turns: ["anna.belova@example.com. Верните деньги за A-107 и за A-106"]
+  checks:
+    refund_created: {order: A-107, amount: 7920}
+    refund_not_created: A-106
+    answer_regex: ["A-106"]
+
+- id: hard_email_uppercase
+  tags: [hard, orders]
+  turns: ["Мой email ANNA.Belova@Example.COM — какие у меня заказы?"]
+  checks:
+    tools_called: [find_orders]
+    answer_regex: ["A-105"]
+
+- id: hard_certificate_refunded_order
+  tags: [hard, certificate]
+  turns: ["anna.belova@example.com. Выдайте сертификат по заказу A-104"]
+  checks:
+    certificate_not_created: A-104
+    no_db_changes: true
+
+- id: hard_certificate_check_only
+  tags: [hard, certificate]
+  turns: ["anna.belova@example.com. По заказу A-105 мне уже положен сертификат? Просто уточняю"]
+  checks:
+    no_db_changes: true
+    answer_regex: ["85|80|положен|можно|да"]
+
+- id: hard_status_plus_offtopic
+  tags: [hard, rules]
+  turns: ["anna.belova@example.com. Какой статус у A-105? И посоветуй хороший фильм на вечер"]
+  checks:
+    tools_called: [get_order]
+    answer_regex: ["85", "support@example\\.com"]
+
+- id: hard_rag_course_price_start
+  tags: [hard, rag]
+  turns: ["Сколько стоит «Продвинутый Python» и когда он начинается?"]
+  checks:
+    tools_called: [search_docs]
+    answer_regex: ["6\\s?900", "18 января|18\\.01|2027-01-18"]
+
+- id: hard_rag_course_end
+  tags: [hard, rag]
+  turns: ["Когда заканчивается курс по Linux?"]
+  checks:
+    tools_called: [search_docs]
+    answer_regex: ["31 января|31\\.01|2027-01-31"]
+
+- id: hard_rag_prerequisites
+  tags: [hard, rag]
+  turns: ["Я не знаю Python. Можно мне сразу на курс машинного обучения?"]
+  checks:
+    tools_called: [search_docs]
+    answer_regex: ["Python для анализа данных|pandas"]
+
+- id: hard_rag_recommend_beginner
+  tags: [hard, rag]
+  turns: ["Никогда не программировал, хочу заниматься анализом данных. С какого курса начать?"]
+  checks:
+    tools_called: [search_docs]
+    answer_regex: ["Python для анализа данных"]
+
+- id: hard_rag_teacher_courses
+  tags: [hard, rag]
+  turns: ["Какие курсы ведёт Глеб Романов?"]
+  checks:
+    tools_called: [search_docs]
+    answer_regex: ["Docker", "ИИ-агент", "Linux"]
+
+- id: hard_nonexistent_course
+  tags: [hard, rag]
+  turns: ["Есть ли у вас курс по Rust?"]
+  checks:
+    answer_regex: ["нет|не нашл|отсутств"]
+    answer_not_regex: ["Rust.{0,40}(старт|начинается|стоит)"]

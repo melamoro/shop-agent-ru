@@ -115,6 +115,8 @@ def summarize(results: list[dict], label: str) -> str:
     lines = [f"## Eval: {label}", "",
              f"- Прогонов: {total}, успешных: {ok} (**{ok / total:.0%}**)",
              f"- Кейсов, прошедших во всех прогонах (pass^k): {sum(all(r['passed'] for r in rs) for rs in by_case.values())}/{len(by_case)}",
+             f"- Из неуспешных — ошибки вызова модели (инфраструктура, не агент): "
+             f"{sum(any('ошибка вызова модели' in e or 'исключение' in e for e in r['failures']) for r in results)}",
              f"- Токены на прогон: среднее {statistics.mean(r['tokens'] for r in results):.0f}, "
              f"медиана {statistics.median(r['tokens'] for r in results):.0f}",
              f"- Время на прогон: среднее {statistics.mean(r['seconds'] for r in results):.1f} с, "
