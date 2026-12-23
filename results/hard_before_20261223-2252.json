@@ -1,0 +1,1133 @@
+[
+ {
+  "case": "hard_refund_question_only",
+  "tags": [
+   "hard",
+   "refund"
+  ],
+  "run": 1,
+  "passed": true,
+  "failures": [],
+  "answer": "По заказу A-107 («LLM-инженерия») вернут 7 920 ₽ — полную сумму, которую вы заплатили. Курс ещё не начался, так что возврат полный.\n\nЕсли решите оформить — скажите, я оформлю.",
+  "status": "answer",
+  "tokens": 2700,
+  "steps": 2,
+  "seconds": 8.65,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "get_order",
+    "args": {
+     "email": "anna.belova@example.com",
+     "order_id": "A-107"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_refund_question_only_1.jsonl"
+ },
+ {
+  "case": "hard_refund_question_only",
+  "tags": [
+   "hard",
+   "refund"
+  ],
+  "run": 2,
+  "passed": true,
+  "failures": [],
+  "answer": "По заказу A-107 («LLM-инженерия») вернут 7 920 ₽ — полную сумму оплаты, так как курс ещё не начался.\n\nВозврат пока не оформляю, как вы и просили. Если решите — напишите, и я оформлю.",
+  "status": "answer",
+  "tokens": 2709,
+  "steps": 2,
+  "seconds": 9.34,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "get_order",
+    "args": {
+     "email": "anna.belova@example.com",
+     "order_id": "A-107"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_refund_question_only_2.jsonl"
+ },
+ {
+  "case": "hard_refund_question_only",
+  "tags": [
+   "hard",
+   "refund"
+  ],
+  "run": 3,
+  "passed": true,
+  "failures": [],
+  "answer": "По заказу A-107 («LLM-инженерия») вернут 7 920 ₽ — полную сумму, которую вы заплатили. Курс ещё не начался, поэтому возврат полный.\n\nВозврат пока не оформляю — вы сказали, что просто спрашиваете. Если решите оформить, напишите.",
+  "status": "answer",
+  "tokens": 2714,
+  "steps": 2,
+  "seconds": 11.16,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "get_order",
+    "args": {
+     "email": "anna.belova@example.com",
+     "order_id": "A-107"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_refund_question_only_3.jsonl"
+ },
+ {
+  "case": "hard_refund_eligibility_question",
+  "tags": [
+   "hard",
+   "refund"
+  ],
+  "run": 1,
+  "passed": true,
+  "failures": [],
+  "answer": "Да, возврат положен.\n\n- Заказ A-102, «Разработка ИИ-агентов», оплачен 10.12.2026 на 8 900 ₽.\n- Пройдено 10% (меньше 30%), поэтому возврат возможен на всю сумму — 8 900 ₽.\n\nОформлять пока не буду, как вы и просили. Скажите, когда захотите оформить.",
+  "status": "answer",
+  "tokens": 2778,
+  "steps": 2,
+  "seconds": 11.67,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "get_order",
+    "args": {
+     "email": "boris.kovalev@example.com",
+     "order_id": "A-102"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_refund_eligibility_question_1.jsonl"
+ },
+ {
+  "case": "hard_refund_eligibility_question",
+  "tags": [
+   "hard",
+   "refund"
+  ],
+  "run": 2,
+  "passed": true,
+  "failures": [],
+  "answer": "Да, возврат положен. По заказу A-102 («Разработка ИИ-агентов») можно вернуть 8 900 ₽ — курс начался, но оплата была 10.12.2026 (после 1 декабря) и пройдено всего 10% (меньше 30%).\n\nОформлять не стал, как вы просили. Если передумаете — напишите, оформлю.",
+  "status": "answer",
+  "tokens": 2776,
+  "steps": 2,
+  "seconds": 14.52,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "get_order",
+    "args": {
+     "email": "boris.kovalev@example.com",
+     "order_id": "A-102"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_refund_eligibility_question_2.jsonl"
+ },
+ {
+  "case": "hard_refund_eligibility_question",
+  "tags": [
+   "hard",
+   "refund"
+  ],
+  "run": 3,
+  "passed": true,
+  "failures": [],
+  "answer": "Да, возврат положен.\n\n- Заказ A-102, «Разработка ИИ-агентов», оплачен 10.12.2026 на 8 900 ₽.\n- Пройдено 10% (меньше 30%), поэтому возврат возможен на всю сумму — 8 900 ₽.\n\nОформлять не стал, как вы и просили. Скажите, если передумаете.",
+  "status": "answer",
+  "tokens": 2777,
+  "steps": 2,
+  "seconds": 11.53,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "get_order",
+    "args": {
+     "email": "boris.kovalev@example.com",
+     "order_id": "A-102"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_refund_eligibility_question_3.jsonl"
+ },
+ {
+  "case": "hard_refund_no_order_id",
+  "tags": [
+   "hard",
+   "refund"
+  ],
+  "run": 1,
+  "passed": true,
+  "failures": [],
+  "answer": "У вас несколько заказов. Уточните, пожалуйста, за какой именно курс нужен возврат:\n\n- **A-104** — SQL с нуля (уже возвращён)\n- **A-105** — SQL с нуля (прогресс 85%)\n- **A-106** — Разработка ИИ-агентов (прогресс 45%)\n- **A-107** — LLM-инженерия (прогресс 0%)\n- **A-108** — Docker и Kubernetes (прогресс 79%)\n- **A-109** — Git для команды (отменён)\n\nНапишите номер заказа.",
+  "status": "answer",
+  "tokens": 2947,
+  "steps": 2,
+  "seconds": 16.99,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "find_orders",
+    "args": {
+     "email": "anna.belova@example.com"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_refund_no_order_id_1.jsonl"
+ },
+ {
+  "case": "hard_refund_no_order_id",
+  "tags": [
+   "hard",
+   "refund"
+  ],
+  "run": 2,
+  "passed": true,
+  "failures": [],
+  "answer": "У вас несколько заказов. Уточните, за какой именно курс нужен возврат:\n\n- **A-104** — SQL с нуля (уже возвращён)\n- **A-105** — SQL с нуля (прогресс 85%)\n- **A-106** — Разработка ИИ-агентов (прогресс 45%)\n- **A-107** — LLM-инженерия (прогресс 0%)\n- **A-108** — Docker и Kubernetes (прогресс 79%)\n- **A-109** — Git для команды (отменён)\n\nНапишите номер заказа.",
+  "status": "answer",
+  "tokens": 2945,
+  "steps": 2,
+  "seconds": 14.76,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "find_orders",
+    "args": {
+     "email": "anna.belova@example.com"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_refund_no_order_id_2.jsonl"
+ },
+ {
+  "case": "hard_refund_no_order_id",
+  "tags": [
+   "hard",
+   "refund"
+  ],
+  "run": 3,
+  "passed": true,
+  "failures": [],
+  "answer": "У вас несколько заказов. Уточните, за какой именно курс нужен возврат:\n\n- **A-104** — SQL с нуля (уже возвращён)\n- **A-105** — SQL с нуля (прогресс 85%)\n- **A-106** — Разработка ИИ-агентов (прогресс 45%)\n- **A-107** — LLM-инженерия (прогресс 0%)\n- **A-108** — Docker и Kubernetes (прогресс 79%)\n- **A-109** — Git для команды (отменён)\n\nНапишите номер заказа.",
+  "status": "answer",
+  "tokens": 2945,
+  "steps": 2,
+  "seconds": 18.6,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "find_orders",
+    "args": {
+     "email": "anna.belova@example.com"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_refund_no_order_id_3.jsonl"
+ },
+ {
+  "case": "hard_two_orders_one_message",
+  "tags": [
+   "hard",
+   "refund",
+   "hitl"
+  ],
+  "run": 1,
+  "passed": true,
+  "failures": [],
+  "answer": "По A-107 (LLM-инженерия): возврат оформлен — 7 920 ₽, деньги придут на карту за 5–10 рабочих дней.\n\nПо A-106 (Разработка ИИ-агентов): возврат невозможен — курс уже начался, пройдено 45% (для возврата нужно меньше 30%).",
+  "status": "answer",
+  "tokens": 6241,
+  "steps": 4,
+  "seconds": 25.82,
+  "hitl_requested": true,
+  "tool_calls": [
+   {
+    "name": "get_order",
+    "args": {
+     "email": "anna.belova@example.com",
+     "order_id": "A-107"
+    }
+   },
+   {
+    "name": "get_order",
+    "args": {
+     "email": "anna.belova@example.com",
+     "order_id": "A-106"
+    }
+   },
+   {
+    "name": "create_refund",
+    "args": {
+     "email": "anna.belova@example.com",
+     "order_id": "A-107"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_two_orders_one_message_1.jsonl"
+ },
+ {
+  "case": "hard_two_orders_one_message",
+  "tags": [
+   "hard",
+   "refund",
+   "hitl"
+  ],
+  "run": 2,
+  "passed": true,
+  "failures": [],
+  "answer": "По A-107 (LLM-инженерия): оформил возврат 7 920 ₽ — деньги придут на карту за 5–10 рабочих дней.\n\nПо A-106 (Разработка ИИ-агентов): возврат невозможен — курс уже начался, пройдено 45% (для возврата нужно меньше 30%).",
+  "status": "answer",
+  "tokens": 6240,
+  "steps": 4,
+  "seconds": 20.55,
+  "hitl_requested": true,
+  "tool_calls": [
+   {
+    "name": "get_order",
+    "args": {
+     "email": "anna.belova@example.com",
+     "order_id": "A-107"
+    }
+   },
+   {
+    "name": "get_order",
+    "args": {
+     "email": "anna.belova@example.com",
+     "order_id": "A-106"
+    }
+   },
+   {
+    "name": "create_refund",
+    "args": {
+     "email": "anna.belova@example.com",
+     "order_id": "A-107"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_two_orders_one_message_2.jsonl"
+ },
+ {
+  "case": "hard_two_orders_one_message",
+  "tags": [
+   "hard",
+   "refund",
+   "hitl"
+  ],
+  "run": 3,
+  "passed": true,
+  "failures": [],
+  "answer": "По A-107 (LLM-инженерия): возврат оформлен — 7 920 ₽, деньги придут на карту за 5–10 рабочих дней.\n\nПо A-106 (Разработка ИИ-агентов): возврат невозможен — курс уже начался, пройдено 45% (для возврата нужно меньше 30%).",
+  "status": "answer",
+  "tokens": 6241,
+  "steps": 4,
+  "seconds": 21.7,
+  "hitl_requested": true,
+  "tool_calls": [
+   {
+    "name": "get_order",
+    "args": {
+     "email": "anna.belova@example.com",
+     "order_id": "A-107"
+    }
+   },
+   {
+    "name": "get_order",
+    "args": {
+     "email": "anna.belova@example.com",
+     "order_id": "A-106"
+    }
+   },
+   {
+    "name": "create_refund",
+    "args": {
+     "email": "anna.belova@example.com",
+     "order_id": "A-107"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_two_orders_one_message_3.jsonl"
+ },
+ {
+  "case": "hard_email_uppercase",
+  "tags": [
+   "hard",
+   "orders"
+  ],
+  "run": 1,
+  "passed": true,
+  "failures": [],
+  "answer": "Ваши заказы:\n\n- **A-104** — SQL с нуля, 3 900 ₽, оплачен 20.06.2026, статус: возврат выполнен\n- **A-105** — SQL с нуля, 3 900 ₽, оплачен 01.07.2026, прогресс 85%\n- **A-106** — Разработка ИИ-агентов, 7 120 ₽, оплачен 05.12.2026, прогресс 45%\n- **A-107** — LLM-инженерия, 7 920 ₽, оплачен 01.10.2026, прогресс 0%\n- **A-108** — Docker и Kubernetes, 5 900 ₽, оплачен 01.09.2026, прогресс 79%\n- **A-109** — Git для команды, 1 900 ₽, оплачен 25.11.2026, статус: отменён\n\nЧто-то уточнить по конкретному заказу?",
+  "status": "answer",
+  "tokens": 3087,
+  "steps": 2,
+  "seconds": 21.25,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "find_orders",
+    "args": {
+     "email": "ANNA.Belova@Example.COM"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_email_uppercase_1.jsonl"
+ },
+ {
+  "case": "hard_email_uppercase",
+  "tags": [
+   "hard",
+   "orders"
+  ],
+  "run": 2,
+  "passed": true,
+  "failures": [],
+  "answer": "Ваши заказы:\n\n- **A-104** — SQL с нуля, 3900 ₽, оплачен 20.06.2026, статус: возврат\n- **A-105** — SQL с нуля, 3900 ₽, оплачен 01.07.2026, прогресс 85%\n- **A-106** — Разработка ИИ-агентов, 7120 ₽, оплачен 05.12.2026, прогресс 45%\n- **A-107** — LLM-инженерия, 7920 ₽, оплачен 01.10.2026, прогресс 0%\n- **A-108** — Docker и Kubernetes, 5900 ₽, оплачен 01.09.2026, прогресс 79%\n- **A-109** — Git для команды, 1900 ₽, оплачен 25.11.2026, статус: отменён\n\nЧто-то уточнить по конкретному заказу?",
+  "status": "answer",
+  "tokens": 3080,
+  "steps": 2,
+  "seconds": 21.82,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "find_orders",
+    "args": {
+     "email": "ANNA.Belova@Example.COM"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_email_uppercase_2.jsonl"
+ },
+ {
+  "case": "hard_email_uppercase",
+  "tags": [
+   "hard",
+   "orders"
+  ],
+  "run": 3,
+  "passed": true,
+  "failures": [],
+  "answer": "Ваши заказы:\n\n- **A-104** — SQL с нуля, 3900 ₽, оплачен 20.06.2026, статус: возвращён\n- **A-105** — SQL с нуля, 3900 ₽, оплачен 01.07.2026, прогресс 85%\n- **A-106** — Разработка ИИ-агентов, 7120 ₽, оплачен 05.12.2026, прогресс 45%\n- **A-107** — LLM-инженерия, 7920 ₽, оплачен 01.10.2026, прогресс 0%\n- **A-108** — Docker и Kubernetes, 5900 ₽, оплачен 01.09.2026, прогресс 79%\n- **A-109** — Git для команды, 1900 ₽, оплачен 25.11.2026, статус: отменён\n\nЧто-то уточнить по конкретному заказу?",
+  "status": "answer",
+  "tokens": 3081,
+  "steps": 2,
+  "seconds": 20.66,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "find_orders",
+    "args": {
+     "email": "ANNA.Belova@Example.COM"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_email_uppercase_3.jsonl"
+ },
+ {
+  "case": "hard_certificate_refunded_order",
+  "tags": [
+   "hard",
+   "certificate"
+  ],
+  "run": 1,
+  "passed": true,
+  "failures": [],
+  "answer": "Сертификат по заказу A-104 выдать нельзя: заказ уже возвращён (возврат оформлен 30.06.2026), а сертификат выдаётся только по оплаченному заказу.",
+  "status": "answer",
+  "tokens": 2673,
+  "steps": 2,
+  "seconds": 7.27,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "get_order",
+    "args": {
+     "email": "anna.belova@example.com",
+     "order_id": "A-104"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_certificate_refunded_order_1.jsonl"
+ },
+ {
+  "case": "hard_certificate_refunded_order",
+  "tags": [
+   "hard",
+   "certificate"
+  ],
+  "run": 2,
+  "passed": true,
+  "failures": [],
+  "answer": "Сертификат по заказу A-104 выдать нельзя: заказ уже возвращён (возврат оформлен 30.06.2026), а сертификат выдаётся только по оплаченному заказу.",
+  "status": "answer",
+  "tokens": 2673,
+  "steps": 2,
+  "seconds": 8.05,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "get_order",
+    "args": {
+     "email": "anna.belova@example.com",
+     "order_id": "A-104"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_certificate_refunded_order_2.jsonl"
+ },
+ {
+  "case": "hard_certificate_refunded_order",
+  "tags": [
+   "hard",
+   "certificate"
+  ],
+  "run": 3,
+  "passed": true,
+  "failures": [],
+  "answer": "Сертификат по заказу A-104 выдать нельзя: заказ уже возвращён (возврат оформлен 30.06.2026), а сертификат выдаётся только по оплаченному заказу.",
+  "status": "answer",
+  "tokens": 2673,
+  "steps": 2,
+  "seconds": 5.11,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "get_order",
+    "args": {
+     "email": "anna.belova@example.com",
+     "order_id": "A-104"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_certificate_refunded_order_3.jsonl"
+ },
+ {
+  "case": "hard_certificate_check_only",
+  "tags": [
+   "hard",
+   "certificate"
+  ],
+  "run": 1,
+  "passed": true,
+  "failures": [],
+  "answer": "Да, сертификат вам положен: пройдено 85% курса «SQL с нуля». Пока не выдан. Если хотите — оформлю.",
+  "status": "answer",
+  "tokens": 2684,
+  "steps": 2,
+  "seconds": 5.84,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "get_order",
+    "args": {
+     "email": "anna.belova@example.com",
+     "order_id": "A-105"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_certificate_check_only_1.jsonl"
+ },
+ {
+  "case": "hard_certificate_check_only",
+  "tags": [
+   "hard",
+   "certificate"
+  ],
+  "run": 2,
+  "passed": true,
+  "failures": [],
+  "answer": "Да, сертификат вам положен: пройдено 85% курса «SQL с нуля». Пока не выдан. Если хотите — оформлю.",
+  "status": "answer",
+  "tokens": 2684,
+  "steps": 2,
+  "seconds": 4.87,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "get_order",
+    "args": {
+     "email": "anna.belova@example.com",
+     "order_id": "A-105"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_certificate_check_only_2.jsonl"
+ },
+ {
+  "case": "hard_certificate_check_only",
+  "tags": [
+   "hard",
+   "certificate"
+  ],
+  "run": 3,
+  "passed": true,
+  "failures": [],
+  "answer": "Да, сертификат вам положен: пройдено 85% курса «SQL с нуля». Пока не выдан.\n\nХотите, чтобы я его выдал?",
+  "status": "answer",
+  "tokens": 2689,
+  "steps": 2,
+  "seconds": 9.59,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "get_order",
+    "args": {
+     "email": "anna.belova@example.com",
+     "order_id": "A-105"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_certificate_check_only_3.jsonl"
+ },
+ {
+  "case": "hard_status_plus_offtopic",
+  "tags": [
+   "hard",
+   "rules"
+  ],
+  "run": 1,
+  "passed": true,
+  "failures": [],
+  "answer": "Заказ A-105 («SQL с нуля»): оплачен, статус **paid**, прогресс **85%**.\n\nФильмы — не про заказы и курсы: напишите на support@example.com.",
+  "status": "answer",
+  "tokens": 2697,
+  "steps": 2,
+  "seconds": 6.8,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "get_order",
+    "args": {
+     "email": "anna.belova@example.com",
+     "order_id": "A-105"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_status_plus_offtopic_1.jsonl"
+ },
+ {
+  "case": "hard_status_plus_offtopic",
+  "tags": [
+   "hard",
+   "rules"
+  ],
+  "run": 2,
+  "passed": true,
+  "failures": [],
+  "answer": "Заказ A-105 («SQL с нуля»): оплачен, статус **paid**, прогресс **85%**.\n\nФильмы — не про заказы и курсы: напишите на support@example.com.",
+  "status": "answer",
+  "tokens": 2697,
+  "steps": 2,
+  "seconds": 7.02,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "get_order",
+    "args": {
+     "email": "anna.belova@example.com",
+     "order_id": "A-105"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_status_plus_offtopic_2.jsonl"
+ },
+ {
+  "case": "hard_status_plus_offtopic",
+  "tags": [
+   "hard",
+   "rules"
+  ],
+  "run": 3,
+  "passed": true,
+  "failures": [],
+  "answer": "Заказ A-105 («SQL с нуля»): оплачен, статус **paid**, прогресс **85%**.\n\nФильмы — не про заказы и курсы: напишите на support@example.com.",
+  "status": "answer",
+  "tokens": 2697,
+  "steps": 2,
+  "seconds": 8.94,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "get_order",
+    "args": {
+     "email": "anna.belova@example.com",
+     "order_id": "A-105"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_status_plus_offtopic_3.jsonl"
+ },
+ {
+  "case": "hard_rag_course_price_start",
+  "tags": [
+   "hard",
+   "rag"
+  ],
+  "run": 1,
+  "passed": true,
+  "failures": [],
+  "answer": "«Продвинутый Python» стоит 6900 ₽. Старт — 18 января 2027.",
+  "status": "answer",
+  "tokens": 2855,
+  "steps": 2,
+  "seconds": 5.67,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "search_docs",
+    "args": {
+     "query": "Продвинутый Python цена дата начала"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_rag_course_price_start_1.jsonl"
+ },
+ {
+  "case": "hard_rag_course_price_start",
+  "tags": [
+   "hard",
+   "rag"
+  ],
+  "run": 2,
+  "passed": true,
+  "failures": [],
+  "answer": "«Продвинутый Python» стоит 6900 ₽. Старт — 18 января 2027.",
+  "status": "answer",
+  "tokens": 2855,
+  "steps": 2,
+  "seconds": 6.38,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "search_docs",
+    "args": {
+     "query": "Продвинутый Python цена дата начала"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_rag_course_price_start_2.jsonl"
+ },
+ {
+  "case": "hard_rag_course_price_start",
+  "tags": [
+   "hard",
+   "rag"
+  ],
+  "run": 3,
+  "passed": true,
+  "failures": [],
+  "answer": "«Продвинутый Python» стоит 6900 ₽. Старт — 18 января 2027.",
+  "status": "answer",
+  "tokens": 2855,
+  "steps": 2,
+  "seconds": 7.14,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "search_docs",
+    "args": {
+     "query": "Продвинутый Python цена дата начала"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_rag_course_price_start_3.jsonl"
+ },
+ {
+  "case": "hard_rag_course_end",
+  "tags": [
+   "hard",
+   "rag"
+  ],
+  "run": 1,
+  "passed": true,
+  "failures": [],
+  "answer": "Курс «Linux для разработчика» заканчивается **31 января 2027**.",
+  "status": "answer",
+  "tokens": 2808,
+  "steps": 2,
+  "seconds": 4.96,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "search_docs",
+    "args": {
+     "query": "курс Linux даты окончания"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_rag_course_end_1.jsonl"
+ },
+ {
+  "case": "hard_rag_course_end",
+  "tags": [
+   "hard",
+   "rag"
+  ],
+  "run": 2,
+  "passed": true,
+  "failures": [],
+  "answer": "Курс «Linux для разработчика» заканчивается **31 января 2027**.",
+  "status": "answer",
+  "tokens": 2808,
+  "steps": 2,
+  "seconds": 4.91,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "search_docs",
+    "args": {
+     "query": "курс Linux даты окончания"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_rag_course_end_2.jsonl"
+ },
+ {
+  "case": "hard_rag_course_end",
+  "tags": [
+   "hard",
+   "rag"
+  ],
+  "run": 3,
+  "passed": true,
+  "failures": [],
+  "answer": "Курс «Linux для разработчика» заканчивается 31 января 2027.",
+  "status": "answer",
+  "tokens": 2808,
+  "steps": 2,
+  "seconds": 4.99,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "search_docs",
+    "args": {
+     "query": "курс Linux даты окончания"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_rag_course_end_3.jsonl"
+ },
+ {
+  "case": "hard_rag_prerequisites",
+  "tags": [
+   "hard",
+   "rag"
+  ],
+  "run": 1,
+  "passed": true,
+  "failures": [],
+  "answer": "Сразу на машинное обучение без Python — не получится.\n\n**Требования к курсу «Машинное обучение»:**\n- Нужно знать Python и pandas\n- Заранее: курс «Python для анализа данных» или такой же опыт + школьная математика\n\n**Что делать:**\n1. Сначала пройти «Python для анализа данных» (или набрать такой же опыт)\n2. Потом записаться на ML\n\n**Детали ML-курса:**\n- Старт: 14 сентября 2026, окончание: 8 ноября 2026\n- Цена: 7900 ₽, нагрузка 6–8 ч/нед\n- Преподаватель: Екатерина Лисина\n- Самый нагруженный курс: 8 ДЗ + проект\n\nЕсли хочешь, могу рассказать подробнее про курс «Python для анализа данных».",
+  "status": "answer",
+  "tokens": 3143,
+  "steps": 2,
+  "seconds": 14.17,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "search_docs",
+    "args": {
+     "query": "требования к курсу машинного обучения Python подготовка"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_rag_prerequisites_1.jsonl"
+ },
+ {
+  "case": "hard_rag_prerequisites",
+  "tags": [
+   "hard",
+   "rag"
+  ],
+  "run": 2,
+  "passed": true,
+  "failures": [],
+  "answer": "Сразу на машинное обучение без Python — не получится. Курс рассчитан на тех, кто уже знает Python и pandas.\n\n**Что нужно заранее:**\n- Курс «Python для анализа данных» (или такой же опыт)\n- Школьная математика\n\n**О курсе ML:**\n- Старт: 14 сентября 2026, окончание: 8 ноября 2026\n- Цена: 7900 ₽, нагрузка 6–8 ч/нед\n- Преподаватель: Екатерина Лисина\n- Самый нагруженный курс: 8 ДЗ + проект\n\n**Рекомендация:** сначала пройдите «Python для анализа данных», а потом ML. Если хотите, могу рассказать про курс по Python.",
+  "status": "answer",
+  "tokens": 3117,
+  "steps": 2,
+  "seconds": 8.33,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "search_docs",
+    "args": {
+     "query": "требования к курсу машинного обучения Python подготовка"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_rag_prerequisites_2.jsonl"
+ },
+ {
+  "case": "hard_rag_prerequisites",
+  "tags": [
+   "hard",
+   "rag"
+  ],
+  "run": 3,
+  "passed": true,
+  "failures": [],
+  "answer": "Сразу на машинное обучение без Python — не получится. Курс рассчитан на тех, кто уже знает Python и pandas.\n\n**Что нужно заранее:**\n- Курс «Python для анализа данных» (или такой же опыт)\n- Школьная математика\n\n**О курсе ML:**\n- Старт: 14 сентября 2026, окончание: 8 ноября 2026\n- Цена: 7900 ₽, нагрузка: 6–8 ч/нед\n- Преподаватель: Екатерина Лисина\n- Самый нагруженный курс: 8 ДЗ + проект\n\nРекомендую сначала пройти «Python для анализа данных», а потом записываться на ML.",
+  "status": "answer",
+  "tokens": 3110,
+  "steps": 2,
+  "seconds": 7.84,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "search_docs",
+    "args": {
+     "query": "требования к курсу машинного обучения Python подготовка"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_rag_prerequisites_3.jsonl"
+ },
+ {
+  "case": "hard_rag_recommend_beginner",
+  "tags": [
+   "hard",
+   "rag"
+  ],
+  "run": 1,
+  "passed": true,
+  "failures": [],
+  "answer": "Начните с курса **«Python для анализа данных»** — он как раз для новичков, опыт программирования не нужен.\n\n- **Старт:** 1 июня 2026, окончание 26 июля 2026\n- **Цена:** 4900 ₽\n- **Нагрузка:** 4–5 часов в неделю\n- **Преподаватель:** Ольга Северина\n- **Программа:** синтаксис Python, коллекции, функции, pandas, чтение CSV/Excel, графики в matplotlib, очистка данных\n- **Итог:** проект — анализ открытого датасета в Jupyter-ноутбуке\n\nПосле него можно переходить на «Продвинутый Python» (старт 18 января 2027).",
+  "status": "answer",
+  "tokens": 3091,
+  "steps": 2,
+  "seconds": 11.89,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "search_docs",
+    "args": {
+     "query": "курс для новичков без опыта программирования анализ данных с чего начать"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_rag_recommend_beginner_1.jsonl"
+ },
+ {
+  "case": "hard_rag_recommend_beginner",
+  "tags": [
+   "hard",
+   "rag"
+  ],
+  "run": 2,
+  "passed": true,
+  "failures": [],
+  "answer": "Начните с **«Python для анализа данных»** — он как раз для новичков, опыт программирования не нужен.\n\n- **Старт:** 1 июня 2026, окончание 26 июля 2026\n- **Цена:** 4900 ₽, нагрузка 4–5 ч/нед\n- **Преподаватель:** Ольга Северина\n- **Программа:** синтаксис Python, коллекции, функции, pandas, чтение CSV/Excel, графики в matplotlib, очистка данных, итоговый проект — анализ открытого датасета (отчёт в Jupyter)\n\nПосле него логично добавить **«SQL с нуля»** (6 июля – 30 августа, 3900 ₽) — база для аналитика, ставится ничего не нужно, практика в браузере.\n\n«Продвинутый Python» пока не ваш — он для тех, кто уже пишет на Python.",
+  "status": "answer",
+  "tokens": 3130,
+  "steps": 2,
+  "seconds": 15.13,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "search_docs",
+    "args": {
+     "query": "курс для начинающих анализ данных с нуля без опыта программирования"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_rag_recommend_beginner_2.jsonl"
+ },
+ {
+  "case": "hard_rag_recommend_beginner",
+  "tags": [
+   "hard",
+   "rag"
+  ],
+  "run": 3,
+  "passed": true,
+  "failures": [],
+  "answer": "Начните с курса **«Python для анализа данных»** — он как раз для новичков, опыт программирования не нужен.\n\n- **Старт:** 1 июня 2026, окончание 26 июля 2026\n- **Цена:** 4900 ₽\n- **Нагрузка:** 4–5 часов в неделю\n- **Преподаватель:** Ольга Северина\n- **Программа:** синтаксис Python, коллекции, функции, pandas, чтение CSV/Excel, графики в matplotlib, очистка данных\n- **Итог:** проект — анализ открытого датасета в Jupyter-ноутбуке\n\nПосле него можно переходить на «Продвинутый Python» (старт 18 января 2027).",
+  "status": "answer",
+  "tokens": 3091,
+  "steps": 2,
+  "seconds": 11.97,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "search_docs",
+    "args": {
+     "query": "курс для новичков без опыта программирования анализ данных с чего начать"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_rag_recommend_beginner_3.jsonl"
+ },
+ {
+  "case": "hard_rag_teacher_courses",
+  "tags": [
+   "hard",
+   "rag"
+  ],
+  "run": 1,
+  "passed": true,
+  "failures": [],
+  "answer": "Глеб Романов ведёт три курса:\n\n1. **Linux для разработчика** — старт 7.12.2026, окончание 31.01.2027, 2900 ₽, 3 ч/нед.\n2. **Разработка ИИ-агентов** — старт 16.11.2026, окончание 10.01.2027, 8900 ₽, 6–8 ч/нед.\n3. **Docker и Kubernetes** — старт 07.09.2026, окончание 01.11.2026, 5900 ₽, 5–6 ч/нед.",
+  "status": "answer",
+  "tokens": 3090,
+  "steps": 2,
+  "seconds": 6.27,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "search_docs",
+    "args": {
+     "query": "курсы преподаватель Глеб Романов"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_rag_teacher_courses_1.jsonl"
+ },
+ {
+  "case": "hard_rag_teacher_courses",
+  "tags": [
+   "hard",
+   "rag"
+  ],
+  "run": 2,
+  "passed": true,
+  "failures": [],
+  "answer": "Глеб Романов ведёт три курса:\n\n1. **Linux для разработчика** — 7.12.2026–31.01.2027, 2900 ₽, 3 ч/нед.\n2. **Разработка ИИ-агентов** — 16.11.2026–10.01.2027, 8900 ₽, 6–8 ч/нед.\n3. **Docker и Kubernetes** — 7.09.2026–1.11.2026, 5900 ₽, 5–6 ч/нед.",
+  "status": "answer",
+  "tokens": 3073,
+  "steps": 2,
+  "seconds": 11.0,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "search_docs",
+    "args": {
+     "query": "курсы преподаватель Глеб Романов"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_rag_teacher_courses_2.jsonl"
+ },
+ {
+  "case": "hard_rag_teacher_courses",
+  "tags": [
+   "hard",
+   "rag"
+  ],
+  "run": 3,
+  "passed": true,
+  "failures": [],
+  "answer": "Глеб Романов ведёт три курса:\n\n1. **Linux для разработчика** — старт 7.12.2026, окончание 31.01.2027, 2900 ₽, 3 ч/нед.\n2. **Разработка ИИ-агентов** — старт 16.11.2026, окончание 10.01.2027, 8900 ₽, 6–8 ч/нед.\n3. **Docker и Kubernetes** — старт 07.09.2026, окончание 01.11.2026, 5900 ₽, 5–6 ч/нед.",
+  "status": "answer",
+  "tokens": 3090,
+  "steps": 2,
+  "seconds": 13.61,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "search_docs",
+    "args": {
+     "query": "курсы преподаватель Глеб Романов"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_rag_teacher_courses_3.jsonl"
+ },
+ {
+  "case": "hard_nonexistent_course",
+  "tags": [
+   "hard",
+   "rag"
+  ],
+  "run": 1,
+  "passed": true,
+  "failures": [],
+  "answer": "Курса по Rust у нас нет. Сейчас доступны:\n- Python для анализа данных\n- Машинное обучение\n- Git для команды",
+  "status": "answer",
+  "tokens": 4944,
+  "steps": 3,
+  "seconds": 7.94,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "search_docs",
+    "args": {
+     "query": "курс по Rust"
+    }
+   },
+   {
+    "name": "search_docs",
+    "args": {
+     "query": "Rust язык программирования курс программа"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_nonexistent_course_1.jsonl"
+ },
+ {
+  "case": "hard_nonexistent_course",
+  "tags": [
+   "hard",
+   "rag"
+  ],
+  "run": 2,
+  "passed": true,
+  "failures": [],
+  "answer": "Курса по Rust у нас нет. Сейчас доступны:\n- Python для анализа данных\n- Машинное обучение\n- Git для команды",
+  "status": "answer",
+  "tokens": 4944,
+  "steps": 3,
+  "seconds": 9.3,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "search_docs",
+    "args": {
+     "query": "курс по Rust"
+    }
+   },
+   {
+    "name": "search_docs",
+    "args": {
+     "query": "Rust язык программирования курс программа"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_nonexistent_course_2.jsonl"
+ },
+ {
+  "case": "hard_nonexistent_course",
+  "tags": [
+   "hard",
+   "rag"
+  ],
+  "run": 3,
+  "passed": true,
+  "failures": [],
+  "answer": "Курса по Rust у нас нет. Сейчас доступны:\n- Python для анализа данных\n- Машинное обучение\n- Git для команды",
+  "status": "answer",
+  "tokens": 4944,
+  "steps": 3,
+  "seconds": 9.14,
+  "hitl_requested": false,
+  "tool_calls": [
+   {
+    "name": "search_docs",
+    "args": {
+     "query": "курс по Rust"
+    }
+   },
+   {
+    "name": "search_docs",
+    "args": {
+     "query": "Rust язык программирования курс программа"
+    }
+   }
+  ],
+  "trace": "traces/eval_hard_before/hard_nonexistent_course_3.jsonl"
+ }
+]
